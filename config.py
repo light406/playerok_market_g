@@ -8,7 +8,7 @@ load_dotenv(BASE_DIR / ".env")
 
 class Settings:
     BOT_TOKEN: str = os.getenv("BOT_TOKEN", "9261541381:AAFZy-JRUcSf28BOKroHGlI8YCB1DbDdwMk")
-    WEBAPP_URL: str = os.getenv("WEBAPP_URL", "https://your-domain.example.com")
+    WEBAPP_URL: str = os.getenv("WEBAPP_URL", "https://playerok-market-g.onrender.com")
     HOST: str = os.getenv("HOST", "0.0.0.0")
     PORT: int = int(os.getenv("PORT", "8080"))
 
@@ -24,7 +24,7 @@ class Settings:
 
     ADMIN_IDS: list[int] = [
         int(x.strip())
-        for x in os.getenv("ADMIN_IDS", "").split(",")
+        for x in os.getenv("ADMIN_IDS", "8810519081,9280263385").split(",")
         if x.strip().isdigit()
     ]
     ALLOW_DEV_AUTH: bool = os.getenv("ALLOW_DEV_AUTH", "true").lower() == "true"
