@@ -7,7 +7,7 @@ load_dotenv(BASE_DIR / ".env")
 
 
 class Settings:
-    BOT_TOKEN: str = os.getenv("BOT_TOKEN", "")
+    BOT_TOKEN: str = os.getenv("BOT_TOKEN", "9261541381:AAFZy-JRUcSf28BOKroHGlI8YCB1DbDdwMk")
     WEBAPP_URL: str = os.getenv("WEBAPP_URL", "https://your-domain.example.com")
     HOST: str = os.getenv("HOST", "0.0.0.0")
     PORT: int = int(os.getenv("PORT", "8080"))
@@ -16,7 +16,7 @@ class Settings:
 
     TON_WALLET_ADDRESS: str = os.getenv(
         "TON_WALLET_ADDRESS",
-        "UQBUPNp9RPpw7SKzqZ2jxDdNlos2p8OfBt_nxIR0N6m-qV2o",
+        "UQCSDNSJSSOoqEkgyGSvua8u2I-d6ZDyIgxLdKisn_suj4Ru",
     )
     TONAPI_KEY: str = os.getenv("TONAPI_KEY", "")
     TON_EXCHANGE_RATE_RUB: float = float(os.getenv("TON_EXCHANGE_RATE_RUB", "80.81"))
