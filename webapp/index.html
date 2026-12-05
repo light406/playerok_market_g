@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Playerok Market</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Persistent Top Sub-header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand-logo">P</div>
+        <div class="brand-text">
+          <div class="brand-title">Playerok Market</div>
+          <div id="header-subtitle" class="brand-subtitle">Витрина</div>
+        </div>
+      </div>
+      <div class="header-balance-pill" id="header-balance-pill">
+        <span class="ton-icon-inline">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+            <path d="M4.5 6.5L12 19.5L19.5 6.5C19.8 5.9 19.4 5.2 18.7 5.2H5.3C4.6 5.2 4.2 5.9 4.5 6.5Z"/>
+            <path d="M12 5.2V19.5"/>
+          </svg>
+        </span>
+        <span id="header-ton-balance">0</span>
+        <button class="header-plus-btn" id="btn-header-deposit" aria-label="Пополнить">+</button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="main-content" class="main-content">
+      <!-- TAB 1: ВИТРИНА -->
+      <section id="tab-market" class="tab-view active">
+        <div class="filter-bar">
+          <div class="currency-switch" id="market-currency-switch">
+            <button class="curr-btn active" data-curr="TON">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4.5 6.5L12 19.5L19.5 6.5C19.8 5.9 19.4 5.2 18.7 5.2H5.3C4.6 5.2 4.2 5.9 4.5 6.5Z"/>
+                <path d="M12 5.2V19.5"/>
+              </svg>
+              <span>TON</span>
+            </button>
+            <button class="curr-btn" data-curr="STARS">★</button>
+            <button class="curr-btn" data-curr="RUB">₽</button>
+          </div>
+          <button class="filter-pill" id="btn-sort-modal">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M7 4v16M7 4l-3 3M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/>
+            </svg>
+            <span id="sort-label">Сортировка</span>
+          </button>
+          <button class="filter-pill" id="btn-collection-modal">
+            <span id="collection-label">Коллекция</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="market-count" class="lots-count">0 лотов</div>
+        <div id="market-grid" class="market-grid"></div>
+      </section>
+
+      <!-- TAB 2: ОФФЕРЫ -->
+      <section id="tab-offers" class="tab-view">
+        <div class="segmented-control" id="offers-segment">
+          <button class="seg-btn active" data-seg="sent">Отправленные</button>
+          <button class="seg-btn" data-seg="incoming">Входящие</button>
+        </div>
+        <button class="btn-peach btn-full mt-14" id="btn-create-offer">+ Создать оффер</button>
+        <div id="offers-list" class="offers-list"></div>
+      </section>
+
+      <!-- TAB 3: ТОП -->
+      <section id="tab-top" class="tab-view">
+        <div class="segmented-control" id="top-segment">
+          <button class="seg-btn active" data-seg="deals">Сделки</button>
+          <button class="seg-btn" data-seg="buyers">Покупатели</button>
+        </div>
+        <div class="section-caption">Примеры данных</div>
+        <div id="top-list" class="top-list"></div>
+      </section>
+
+      <!-- TAB 4: БАЛАНС -->
+      <section id="tab-balance" class="tab-view">
+        <div class="balance-cards-row">
+          <div class="balance-card">
+            <div class="balance-card-label">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1">
+                <path d="M4.5 6.5L12 19.5L19.5 6.5C19.8 5.9 19.4 5.2 18.7 5.2H5.3C4.6 5.2 4.2 5.9 4.5 6.5Z"/>
+                <path d="M12 5.2V19.5"/>
+              </svg>
+              <span>TON</span>
+            </div>
+            <div id="bal-ton-value" class="balance-card-value">0 TON</div>
+          </div>
+          <div class="balance-card">
+            <div class="balance-card-label">
+              <span>₽</span>
+              <span>Рубли</span>
+            </div>
+            <div id="bal-rub-value" class="balance-card-value">0 ₽</div>
+          </div>
+        </div>
+
+        <div class="balance-actions-row">
+          <button class="btn-peach" id="btn-open-deposit">+ Пополнить</button>
+          <button class="btn-dark" id="btn-open-withdraw">↑ Вывести</button>
+        </div>
+
+        <h2 class="section-title mt-22">Обмен</h2>
+        <div class="swap-card">
+          <div class="swap-row">
+            <div class="swap-circle swap-circle-ton" id="swap-from-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2">
+                <path d="M5 7L12 19L19 7C19.3 6.4 18.9 5.7 18.2 5.7H5.8C5.1 5.7 4.7 6.4 5 7Z"/>
+                <path d="M12 5.7V19"/>
+              </svg>
+            </div>
+            <div class="swap-input-wrap">
+              <div class="swap-label">Отдаёте</div>
+              <input id="swap-from-input" type="number" step="any" min="0" placeholder="0" class="swap-input" />
+            </div>
+            <div class="swap-right-meta">
+              <span id="swap-from-curr" class="swap-curr-code">TON</span>
+              <button id="swap-max-btn" class="swap-max-link">из 0</button>
+            </div>
+          </div>
+
+          <div class="swap-divider-wrap">
+            <div class="swap-divider"></div>
+            <button id="btn-swap-dir" class="swap-dir-btn" aria-label="Поменять направление">⇅</button>
+          </div>
+
+          <div class="swap-row">
+            <div class="swap-circle swap-circle-rub" id="swap-to-icon">₽</div>
+            <div class="swap-input-wrap">
+              <div class="swap-label">Получаете</div>
+              <div id="swap-to-value" class="swap-output">0</div>
+            </div>
+            <div class="swap-right-meta">
+              <span id="swap-rate-text" class="swap-rate">1 TON = 80,81 ₽</span>
+            </div>
+          </div>
+
+          <button id="btn-do-swap" class="btn-swap-submit" disabled>Обменять</button>
+        </div>
+
+        <h2 class="section-title mt-22">История</h2>
+        <div id="history-list" class="history-list">
+          <div class="empty-text">Здесь появятся пополнения, покупки и продажи.</div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ПРОФИЛЬ -->
+      <section id="tab-profile" class="tab-view">
+        <div class="profile-user-row">
+          <div id="profile-avatar" class="profile-avatar">Z</div>
+          <div class="profile-user-meta">
+            <div id="profile-name" class="profile-name">zomi</div>
+            <div id="profile-username" class="profile-username">@zomigod</div>
+          </div>
+        </div>
+
+        <div class="profile-stats-row">
+          <div class="stat-card">
+            <div id="stat-bought" class="stat-value">0</div>
+            <div class="stat-label">Куплено</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-sold" class="stat-value">0</div>
+            <div class="stat-label">Продано</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-turnover" class="stat-value">0 TON</div>
+            <div class="stat-label">Оборот</div>
+          </div>
+        </div>
+
+        <button class="profile-balance-row" id="btn-profile-to-balance">
+          <div class="profile-balance-left">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="5" width="18" height="14" rx="3"/>
+              <path d="M16 12h5"/>
+            </svg>
+            <span>Баланс</span>
+          </div>
+          <div class="profile-balance-right">
+            <span id="profile-balance-summary">0 TON · 0 ₽</span>
+            <span class="chevron">›</span>
+          </div>
+        </button>
+
+        <div class="segmented-control mt-14" id="profile-segment">
+          <button class="seg-btn active" data-seg="inventory">Мои подарки</button>
+          <button class="seg-btn" data-seg="listed">Выставленные</button>
+          <button class="seg-btn" data-seg="favorites">Избранное</button>
+        </div>
+
+        <div id="profile-add-banner" class="profile-add-card">
+          <div class="profile-add-text">Добавьте подарок кнопкой ниже, и выставьте его за любую цену.</div>
+          <button class="btn-peach btn-add-gift" id="btn-add-gift">
+            <span class="mini-p-badge">P</span>
+            <span>Добавить</span>
+          </button>
+        </div>
+
+        <div id="profile-gifts-container" class="profile-gifts-container"></div>
+
+        <h2 class="section-title mt-22">Настройки</h2>
+        <div class="settings-card">
+          <button class="settings-row" id="btn-setting-lang">
+            <span class="settings-label">Язык</span>
+            <span class="settings-value"><span id="setting-lang-val">Как в Telegram</span> <span class="chevron">›</span></span>
+          </button>
+          <div class="settings-divider"></div>
+          <button class="settings-row" id="btn-setting-curr">
+            <span class="settings-label">Валюта</span>
+            <span class="settings-value"><span id="setting-curr-val">TON</span> <span class="chevron">›</span></span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="market">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M3 9l1.5-5h15L21 9M3 9v10a1 1 0 001 1h16a1 1 0 001-1V9M3 9h18M9 20v-6h6v6"/>
+        </svg>
+        <span>Витрина</span>
+      </button>
+      <button class="nav-item" data-tab="offers">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>
+        </svg>
+        <span>Офферы</span>
+      </button>
+      <button class="nav-item" data-tab="top">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M8 4h8v6a4 4 0 01-8 0V4zM8 6H5a2 2 0 00-2 2v1a3 3 0 003 3h2M16 6h3a2 2 0 012 2v1a3 3 0 01-3 3h-2M12 14v5M8 20h8"/>
+        </svg>
+        <span>Топ</span>
+      </button>
+      <button class="nav-item" data-tab="balance">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="5" width="18" height="14" rx="3"/>
+          <path d="M16 12h5"/>
+        </svg>
+        <span>Баланс</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-3.5 3.5-6 8-6s8 2.5 8 6"/>
+        </svg>
+        <span>Профиль</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Bottom Sheet Modal Overlay -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal-sheet" class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Модальное окно</h3>
+        <button id="modal-close" class="modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
