@@ -1,0 +1,33 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
+
+
+class Settings:
+    BOT_TOKEN: str = os.getenv("BOT_TOKEN", "")
+    WEBAPP_URL: str = os.getenv("WEBAPP_URL", "https://your-domain.example.com")
+    HOST: str = os.getenv("HOST", "0.0.0.0")
+    PORT: int = int(os.getenv("PORT", "8080"))
+
+    DATABASE_PATH: str = os.getenv("DATABASE_PATH", str(BASE_DIR / "data" / "market.db"))
+
+    TON_WALLET_ADDRESS: str = os.getenv(
+        "TON_WALLET_ADDRESS",
+        "UQBUPNp9RPpw7SKzqZ2jxDdNlos2p8OfBt_nxIR0N6m-qV2o",
+    )
+    TONAPI_KEY: str = os.getenv("TONAPI_KEY", "")
+    TON_EXCHANGE_RATE_RUB: float = float(os.getenv("TON_EXCHANGE_RATE_RUB", "80.81"))
+    STARS_PER_TON: float = float(os.getenv("STARS_PER_TON", "47.619"))
+
+    ADMIN_IDS: list[int] = [
+        int(x.strip())
+        for x in os.getenv("ADMIN_IDS", "9280263385,8810519081").split(",")
+        if x.strip().isdigit()
+    ]
+    ALLOW_DEV_AUTH: bool = os.getenv("ALLOW_DEV_AUTH", "true").lower() == "true"
+
+
+settings = Settings()
