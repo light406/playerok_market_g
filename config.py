@@ -8,7 +8,7 @@ load_dotenv(BASE_DIR / ".env")
 
 class Settings:
     BOT_TOKEN: str = os.getenv("BOT_TOKEN", "9261541381:AAFZy-JRUcSf28BOKroHGlI8YCB1DbDdwMk")
-    WEBAPP_URL: str = os.getenv("WEBAPP_URL", "https://your-domain.example.com")
+    WEBAPP_URL: str = os.getenv("WEBAPP_URL", "https://playerok-market-g-1.onrender.com")
     HOST: str = os.getenv("HOST", "0.0.0.0")
     PORT: int = int(os.getenv("PORT", "8080"))
 
