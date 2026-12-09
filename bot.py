@@ -171,7 +171,7 @@ async def cmd_admin_add_nft(message: Message, bot: Bot) -> None:
     try:
         await bot.send_message(
             target_id,
-            f"🎁 Вам добавлен подарок <b>{html.escape(gift['name'])} #{gift['number']}</b> в инвентарь! Откройте маркет → Профиль, чтобы выставить его на продажу.",
+            f"🎁 Вам добавлен подарок <b>{html.escape(gift['name'])} #{gift['number']}</b> в инвентарь!",
             parse_mode="HTML",
         )
     except Exception:
