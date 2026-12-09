@@ -50,7 +50,7 @@ def get_main_keyboard() -> InlineKeyboardMarkup:
             ],
             [
                 InlineKeyboardButton(
-                    text="Наш канал (Ptayerok)",
+                    text="Наш канал",
                     url="https://t.me/Ptayerok",
                 ),
                 InlineKeyboardButton(
